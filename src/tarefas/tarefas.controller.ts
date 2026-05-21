@@ -1,0 +1,56 @@
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  ParseIntPipe,
+  Patch,
+  Post,
+  Put,
+} from '@nestjs/common';
+
+import { TarefasService } from './tarefas.service';
+import { CreateTarefaDto } from './dto/create-tarefa.dto';
+import { UpdateTarefaDto } from './dto/update-tarefa.dto';
+
+@Controller('tarefas')
+export class TarefasController {
+  constructor(private readonly tarefasService: TarefasService) {}
+
+  @Get()
+  listar() {
+    return this.tarefasService.listar();
+  }
+
+  @Get(':id')
+  buscarPorId(@Param('id', ParseIntPipe) id: number) {
+    return this.tarefasService.buscarPorId(id);
+  }
+
+  @Post()
+  criar(@Body() body: CreateTarefaDto) {
+    return this.tarefasService.criar(body);
+  }
+
+  @Put(':id')
+  atualizarCompleto(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() body: CreateTarefaDto,
+  ) {
+    return this.tarefasService.atualizarCompleto(id, body);
+  }
+
+  @Patch(':id')
+  atualizarParcial(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() body: UpdateTarefaDto,
+  ) {
+    return this.tarefasService.atualizarParcial(id, body);
+  }
+
+  @Delete(':id')
+  remover(@Param('id', ParseIntPipe) id: number) {
+    return this.tarefasService.remover(id);
+  }
+}
